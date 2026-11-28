@@ -62,6 +62,7 @@ const rows = [
   ['Ignition', 'Crankshaft position sensor', 'Monitors the speed and position of the crankshaft to time ignition and fuel injection.'],
   ['Ignition', 'Glow plug', 'A heater that makes a cold diesel start easily.', 'diesel'],
   ['Cooling', 'Water pump', 'Circulates coolant through the block, head and radiator.'],
+  ['Cooling', 'Coolant hose', 'Flexible tubing that carries hot coolant between the engine, radiator and heater core.'],
   ['Cooling', 'Thermostat', 'Holds coolant in until the engine is warm, then lets it flow to the radiator.'],
   ['Cooling', 'Coolant jacket', 'Passages that wrap each cylinder so coolant can carry heat away.'],
   ['Cooling', 'Radiator', 'Passes coolant heat to the air flowing through its fins.'],

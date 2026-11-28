@@ -303,7 +303,14 @@ export const ANATOMY = {
     'The shaft seal leaks or the bearing fails.',
     'A coolant leak or crust near the pump, a whining noise, or overheating.',
     '100,000–160,000 km; often replaced with the timing belt.',
-    ['Thermostat', 'Radiator', 'Coolant jacket', 'Crank pulley']),
+    ['Coolant hose', 'Thermostat', 'Radiator', 'Coolant jacket', 'Crank pulley']),
+  'Coolant hose': A(
+    'Flexible tubing that carries hot, pressurised coolant between the engine, radiator, water pump and heater core.',
+    'Reinforced synthetic rubber with fabric braid for burst strength and flexibility, secured by hose clamps.',
+    'Perishes, swells, cracks, or develops pinhole leaks from heat, vibration and age.',
+    'Puddles of coolant under the car, a sweet smell when hot, or engine overheating from coolant loss.',
+    '5–10 years; rubber hardens and degrades with constant thermal cycling.',
+    ['Water pump', 'Thermostat', 'Radiator', 'Coolant jacket', 'Expansion tank']),
   'Thermostat': A(
     'A temperature-controlled valve. It stays closed until the engine warms up, then opens and lets coolant flow to the radiator.',
     'A brass or steel housing with a wax-filled element that expands when hot.',
