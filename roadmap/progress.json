@@ -30,13 +30,14 @@
     "P06",
     "P06b",
     "P07",
-    "P07b"
+    "P07b",
+    "U01a"
   ],
   "blocked": [],
   "consecutive_failures": 0,
-  "last_run": "2026-11-28T11:41:25.293Z",
+  "last_run": "2026-11-29T11:49:28.832Z",
   "last_outcome": "verified",
-  "current_task": "U01a — Deep links: read the address",
+  "current_task": "U01b — Deep links: apply and write the address",
   "last_failure": null,
-  "notes": "P07b built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
+  "notes": "U01a built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
 }
