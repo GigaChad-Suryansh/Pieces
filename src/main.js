@@ -14,11 +14,13 @@ import { drawPressure, drawPV, drawCurves, STROKES, strokeAt } from './ui/charts
 import { createEngineAudio } from './audio.js';
 import { mountLearn } from './views/learn.js';
 import { mountCompare } from './views/compare.js';
+import { parseHash, writeHash } from './ui/hash.js';
 
 const PRESETS = { idle: { throttle: 0, load: 8 }, road: { throttle: 40, load: 32 }, power: { throttle: 92, load: 12 } };
+const init = parseHash(location.hash);
 const state = {
-  tab: 'engine', engine: 'i4', selected: 'Piston', system: 'All', search: '',
-  explode: false, cutaway: false, xray: false, isolate: false, labels: false, sim: false, layer: 0, tour: null,
+  tab: 'engine', engine: init.engine || 'i4', selected: init.part || 'Piston', system: 'All', search: '',
+  explode: false, cutaway: false, xray: false, isolate: false, labels: false, sim: false, layer: init.layer || 0, tour: null,
   running: false, rpm: 850, cycle: 0, throttle: 18, load: 25, advance: 12, preset: null,
 };
 const audio = createEngineAudio();
@@ -28,6 +30,7 @@ const spec = () => ENGINES[state.engine];
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const updateHash = () => history.replaceState(null, '', writeHash({ engine: state.engine, part: state.selected, layer: state.layer }));
 
 // ---------------------------------------------------------------------------------------------------- shell
 $('#app').innerHTML = `
@@ -171,6 +174,7 @@ function loadEngine(id) {
   $('#engWhere').textContent = s.where;
   applyState(); select(state.selected, { silent: true });
   $('#dynoStart').textContent = 'Run pull'; drawDyno();
+  updateHash();
 }
 
 // ---------------------------------------------------------------------------------------------------- rail
@@ -237,6 +241,7 @@ function select(name, { list = false, silent = false, focus = false } = {}) {
   if (!silent) {
     const b = $(`#partList button[data-part="${CSS.escape(name)}"]`), l = $('#partList');
     if (b) l.scrollTop += b.getBoundingClientRect().top - l.getBoundingClientRect().top - l.clientHeight / 2 + b.offsetHeight / 2;
+    updateHash();
   }
 }
 function step(d) {
@@ -288,7 +293,7 @@ function placePins(dt) {
 function setLayer(n, { silent = false } = {}) {
   state.layer = n; $('#layers').value = n; $('#layerName').textContent = LAYERS[n].label;
   $('#layers').style.setProperty('--p', (n / (LAYERS.length - 1)) * 100 + '%');
-  applyState(); if (!silent) refreshAnchors();
+  applyState(); if (!silent) { refreshAnchors(); updateHash(); }
 }
 
 function renderTourChips() {
