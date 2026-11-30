@@ -375,3 +375,13 @@ Each entry records one GitHub Actions run. Persistent state lives in progress.js
 
 ---
 
+## Day 37 — 2026-11-30
+
+- **Run:** [#43](https://github.com/GigaChad-Suryansh/Pieces/actions/runs/46426885895) (schedule)
+- **Item:** U01b Deep links: apply and write the address
+- **Gemini:** failure (gemini-3-flash-preview)
+- **Independent verification (roadmap + tests + build):** passed
+- **Repair attempt:** skipped
+
+---
+

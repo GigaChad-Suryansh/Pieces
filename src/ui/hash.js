@@ -19,3 +19,12 @@ export function parseHash(hash) {
   }
   return result;
 }
+
+export function writeHash({ engine, part, layer }) {
+  const params = new URLSearchParams();
+  if (engine) params.set('engine', engine);
+  if (part) params.set('part', part);
+  if (layer !== undefined && layer !== 0) params.set('layer', layer);
+  const str = params.toString();
+  return str ? '#' + str : '';
+}
