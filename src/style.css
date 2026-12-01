@@ -316,3 +316,18 @@ figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap
 
 .engineList .building small { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .stageHead .tools { justify-content: flex-start; width: 100%; }
+
+/* ------------------------------------------------------------------ help modal */
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(20, 22, 25, .62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 20px; }
+.modalContent { position: relative; width: min(340px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); animation: modalIn .4s var(--spring); }
+@keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.95); } }
+.modal .closeBtn { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 20px; color: var(--ink-3); border-radius: 50%; }
+.modal .closeBtn:hover { background: rgba(21, 24, 27, .05); color: var(--ink); }
+.shortcuts { display: grid; gap: 14px; margin-top: 20px; }
+.shortcuts div { display: flex; align-items: center; gap: 16px; }
+.shortcuts dt { text-align: right; white-space: nowrap; }
+.shortcuts kbd { font: 600 12px var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; box-shadow: 0 2px 0 var(--line-2); }
+.shortcuts dd { font-size: 14px; color: var(--ink-2); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) { .modalContent { animation: none; } }
+@media (prefers-reduced-transparency: reduce) { .modal { background: rgba(20, 22, 25, .95); backdrop-filter: none; } }

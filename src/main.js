@@ -49,7 +49,19 @@ $('#app').innerHTML = `
   <div id="learnTab" class="tabPane" hidden></div>
   <div id="compareTab" class="tabPane" hidden></div>
 </main>
-<footer class="foot">Pieces · an educational engine playground. Physics is a reduced-order model of real engine geometry; figures are indicative, not calibrated.</footer>`;
+<footer class="foot">Pieces · an educational engine playground. Physics is a reduced-order model of real engine geometry; figures are indicative, not calibrated.</footer>
+<div id="helpModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+  <div class="modalContent">
+    <button class="closeBtn" id="modalClose" aria-label="Close">×</button>
+    <h2 class="cap">Keyboard shortcuts</h2>
+    <dl class="shortcuts">
+      <div><dt><kbd>/</kbd></dt><dd>Search parts</dd></div>
+      <div><dt><kbd>[</kbd> / <kbd>]</kbd></dt><dd>Step through index</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>Play / pause engine</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>Keyboard shortcuts</dd></div>
+    </dl>
+  </div>
+</div>`;
 
 $('#engineTab').innerHTML = `
 <section class="engineView">
@@ -346,6 +358,11 @@ function setDrive(throttle, load) {
 }
 
 document.addEventListener('click', (e) => {
+  const modal = $('#helpModal');
+  if (modal && !modal.hidden && (e.target === modal || e.target.closest('#modalClose'))) {
+    modal.hidden = true;
+    return;
+  }
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.tab) return setTab(t.dataset.tab);
   if (t.dataset.engine && $('#engineTab').contains(t)) return loadEngine(t.dataset.engine);
@@ -400,8 +417,31 @@ ribbon.addEventListener('keydown', (e) => {
 $('#search').addEventListener('input', (e) => { state.search = e.target.value; if (state.tab !== 'engine') setTab('engine'); renderParts(); });
 document.addEventListener('keydown', (e) => {
   const typing = /input|textarea/i.test(document.activeElement?.tagName);
+  const modal = $('#helpModal');
+  const modalOpen = modal && !modal.hidden;
+
+  if (e.key === 'Escape') {
+    if (modalOpen) {
+      e.preventDefault();
+      modal.hidden = true;
+      return;
+    }
+    if (state.tour && !typing && state.tab === 'engine') {
+      tourEnd();
+      return;
+    }
+  }
+
+  if ((e.key === '?' || (e.key === '/' && e.shiftKey)) && !typing) {
+    e.preventDefault();
+    if (modal) modal.hidden = !modal.hidden;
+    return;
+  }
+
+  if (modalOpen) return;
+
   if ((e.key === '/' && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); $('#search').focus(); }
-  if (state.tour && !typing && state.tab === 'engine') { if (e.key === 'ArrowRight') tourStep(1); if (e.key === 'ArrowLeft') tourStep(-1); if (e.key === 'Escape') tourEnd(); }
+  if (state.tour && !typing && state.tab === 'engine') { if (e.key === 'ArrowRight') tourStep(1); if (e.key === 'ArrowLeft') tourStep(-1); }
   if ((e.key === '[' || e.key === ']') && !typing && state.tab === 'engine') step(e.key === ']' ? 1 : -1);
   if (e.key === ' ' && !typing && state.sim && state.tab === 'engine' && !/button|a/i.test(document.activeElement?.tagName)) { e.preventDefault(); state.running = !state.running; syncControls(); }
 });
