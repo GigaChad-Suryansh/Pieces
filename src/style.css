@@ -306,7 +306,7 @@ figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap
 @media (max-width: 860px) { .camBar { bottom: auto; top: auto; } .layersBar { bottom: 62px; } }
 
 /* "Building" tiles span the whole picker row so the engine tiles above stay aligned */
-.engineList { align-items: stretch; }
+.engineList { align-items: stretch; max-height: 280px; overflow: auto; scrollbar-width: thin; }
 .engineList .building { grid-column: 1 / -1; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; column-gap: 6px; padding: 8px 10px 12px; }
 .engineList .building b { width: 34px; font-size: 20px; }
 .engineList .building small { display: block; }
