@@ -77,6 +77,9 @@ main { max-width: 1680px; margin: 0 auto; padding: 18px max(20px, env(safe-area-
 .viewport::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(70% 60% at 50% 50%, #000, transparent); -webkit-mask-image: radial-gradient(70% 60% at 50% 50%, #000, transparent); }
 .viewport canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
 .viewport canvas:active { cursor: grabbing; }
+.loading { position: absolute; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--stage-0); font: 800 24px/1 var(--display); color: var(--on-stage-2); letter-spacing: .05em; text-transform: uppercase; transition: opacity .4s var(--spring); }
+.loading.hide { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .loading { transition: none; } }
 .glass, .stageHead .tools, .deck, .callout, .hoverTag, .dial { backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
 .stageHead { position: absolute; inset: 14px 14px auto 18px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; pointer-events: none; }
 .stageHead > * { pointer-events: auto; }

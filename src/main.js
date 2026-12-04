@@ -74,6 +74,7 @@ $('#engineTab').innerHTML = `
 
   <section class="stage" aria-label="3D engine">
     <div id="viewport" class="viewport">
+      <div id="loading" class="loading">Loading engine…</div>
       <div class="stageHead">
         <div class="title"><h1 id="engName"></h1><p id="engSub"></p><p id="engFound" class="found"></p></div>
         <div class="tools" role="toolbar" aria-label="View controls">
@@ -500,7 +501,7 @@ function readouts() {
   $('#ribbonPin').style.left = (state.cycle / 720) * 100 + '%'; ribbon.setAttribute('aria-valuenow', Math.round(state.cycle));
 }
 
-let last = performance.now(), slow = 0;
+let last = performance.now(), slow = 0, rendered = false;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.04, Math.max(0, (now - last) / 1000)); last = now;
@@ -510,6 +511,7 @@ function frame(now) {
   const eng = stage.eng;
   eng?.update({ theta: state.cycle, physics, dt, explode: state.explode, cutaway: state.cutaway, xray: state.xray });
   stage.render();
+  if (!rendered) { rendered = true; $('#loading')?.classList.add('hide'); }
   audio.update({ physics, spec: spec(), running: state.running });
   const pos = eng && state.selected ? eng.anchorOf(state.selected, stage.camera) : null;
   callout.place(pos ? stage.project(pos) : null);
