@@ -203,6 +203,47 @@ function visibleParts() {
   const q = state.search.trim().toLowerCase();
   return partsFor(spec()).filter((p) => (state.system === 'All' || p.system === state.system) && (!q || `${p.name} ${p.system} ${p.desc}`.toLowerCase().includes(q)));
 }
+function updateSearchHighlights() {
+  const eng = stage.eng;
+  if (!eng) return;
+  const q = state.search.trim().toLowerCase();
+  
+  // Clear all previous highlights
+  eng.highlight(null);
+
+  if (!q) {
+    // If no search, highlight only the selected part
+    const info = PART_INFO[state.selected] || { system: 'Engine' };
+    const color = SYSTEM_COLOR[info.system] || '#6f7b86';
+    eng.highlight(state.selected, parseInt(color.slice(1), 16), 0.5);
+    return;
+  }
+
+  // Highlight all matching parts
+  const list = visibleParts();
+  for (const p of list) {
+    const info = PART_INFO[p.name] || { system: 'Engine' };
+    const colorStr = SYSTEM_COLOR[info.system] || '#6f7b86';
+    const color = parseInt(colorStr.slice(1), 16);
+    
+    eng.highlight(p.name, color, 0.5);
+    
+    // Trick: set hl to false so the NEXT call to highlight() in this loop doesn't clear this one.
+    // The engine's highlight() clears everything with hl=true before applying a new highlight.
+    for (const m of eng.parts) {
+      if (m.userData.part === p.name) m.userData.hl = false;
+    }
+  }
+  
+  // Final pass: set hl to true for ALL parts that were just highlighted
+  // so that the next highlight() or highlight(null) call can clear them all.
+  const names = new Set(list.map(p => p.name));
+  for (const m of eng.parts) {
+    if (names.has(m.userData.part) && m.userData.origMat) {
+      m.userData.hl = true;
+    }
+  }
+}
 const numberOf = new Map();
 function renderParts() {
   const eng = stage.eng;
@@ -216,6 +257,7 @@ function renderParts() {
     html += `<li><button data-part="${esc(p.name)}" class="${p.name === state.selected ? 'sel' : ''}${modelled ? '' : ' flat'}" style="--c:${SYSTEM_COLOR[p.system]}"><b>${numberOf.get(p.name)}</b><span>${esc(p.name)}</span>${modelled ? '' : '<em>ref</em>'}</button></li>`;
   }
   $('#partList').innerHTML = html || '<li class="empty">No parts match.</li>';
+  updateSearchHighlights();
 }
 function renderSpecs() {
   const s = spec(), disp = ((Math.PI / 4) * s.bore * s.bore * s.stroke * s.cylinders * 1000).toFixed(2);
@@ -237,7 +279,11 @@ function select(name, { list = false, silent = false, focus = false } = {}) {
   const eng = stage.eng, modelled = !eng || eng.has(name);
   const rs = removalStep(name);
   if (rs && state.layer >= rs) setLayer(rs - 1, { silent: true });
-  eng?.highlight(name, parseInt(color.slice(1), 16), 0.5);
+  if (state.search.trim()) {
+    updateSearchHighlights();
+  } else {
+    eng?.highlight(name, parseInt(color.slice(1), 16), 0.5);
+  }
   if (state.isolate) applyState();
   const row = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
   $('#partCard').innerHTML = `<div class="pageTop"><span class="sysTag" style="--c:${color}"><i></i>${esc(info.system)}</span><span class="no">No. ${numberOf.get(name) || '–'}</span></div>

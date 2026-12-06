@@ -35,13 +35,14 @@
     "U01b",
     "U02",
     "U04",
-    "U05"
+    "U05",
+    "U08"
   ],
   "blocked": [],
-  "consecutive_failures": 1,
-  "last_run": "2026-12-05T11:47:11.590Z",
-  "last_outcome": "no_changes",
-  "current_task": "U08 — Search highlights parts in 3D",
+  "consecutive_failures": 0,
+  "last_run": "2026-12-06T11:46:28.662Z",
+  "last_outcome": "verified",
+  "current_task": "U03a — Dark theme: colour tokens",
   "last_failure": null,
-  "notes": "The agent made no changes for U08."
+  "notes": "U08 built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
 }
