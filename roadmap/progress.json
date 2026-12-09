@@ -37,13 +37,14 @@
     "U04",
     "U05",
     "U08",
-    "U03a"
+    "U03a",
+    "U03b"
   ],
   "blocked": [],
   "consecutive_failures": 0,
-  "last_run": "2026-12-07T13:07:14.104Z",
+  "last_run": "2026-12-09T16:33:07.431Z",
   "last_outcome": "verified",
-  "current_task": "U03b — Dark theme: toggle button",
+  "current_task": "U06a — Performance mode: decide",
   "last_failure": null,
-  "notes": "U03a built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
+  "notes": "U03b built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
 }
