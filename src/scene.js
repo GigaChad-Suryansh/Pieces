@@ -135,5 +135,12 @@ export function createStage(container, { onPick, onHover } = {}) {
     return { x: (tmp.x * 0.5 + 0.5) * container.clientWidth, y: (-tmp.y * 0.5 + 0.5) * container.clientHeight };
   }
 
-  return { camera, controls, renderer, get eng() { return eng; }, setEngine, resize, render, project, view, flyTo, goHome, focusPart, dolly, home };
+  function setQuality(q) {
+    if (q === 'low') {
+      renderer.setPixelRatio(1);
+      resize();
+    }
+  }
+
+  return { camera, controls, renderer, get eng() { return eng; }, setEngine, resize, render, project, view, flyTo, goHome, focusPart, dolly, home, setQuality };
 }

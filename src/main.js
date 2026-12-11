@@ -15,6 +15,7 @@ import { createEngineAudio } from './audio.js';
 import { mountLearn } from './views/learn.js';
 import { mountCompare } from './views/compare.js';
 import { parseHash, writeHash } from './ui/hash.js';
+import { pickQuality } from './ui/perf.js';
 
 const PRESETS = { idle: { throttle: 0, load: 8 }, road: { throttle: 40, load: 32 }, power: { throttle: 92, load: 12 } };
 const init = parseHash(location.hash);
@@ -548,9 +549,16 @@ function readouts() {
 }
 
 let last = performance.now(), slow = 0, rendered = false;
+const frameTimes = [];
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.04, Math.max(0, (now - last) / 1000)); last = now;
+
+  if (frameTimes.length < 60) {
+    frameTimes.push(dt * 1000);
+    if (frameTimes.length === 60) stage.setQuality(pickQuality(frameTimes));
+  }
+
   if (state.tab !== 'engine') { audio.update({ physics, spec: spec(), running: false }); return; }
   if (state.running) { const s = physics.step(dt); state.rpm = s.rpm; state.cycle = s.theta; if (dyno.running) dynoTick(dt); }
   else { physics.theta = state.cycle; physics.rpm = state.rpm; }
