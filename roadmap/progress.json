@@ -39,13 +39,14 @@
     "U08",
     "U03a",
     "U03b",
-    "U06a"
+    "U06a",
+    "U06b"
   ],
   "blocked": [],
   "consecutive_failures": 0,
-  "last_run": "2026-12-10T17:57:19.623Z",
+  "last_run": "2026-12-11T19:18:16.900Z",
   "last_outcome": "verified",
-  "current_task": "U06b — Performance mode: apply",
+  "current_task": "U07a — Phone: part page as a bottom sheet",
   "last_failure": null,
-  "notes": "U06a built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
+  "notes": "U06b built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
 }
