@@ -158,7 +158,8 @@ main { max-width: 1680px; margin: 0 auto; padding: 18px max(20px, env(safe-area-
 .hoverTag { position: absolute; left: 0; top: 0; z-index: 3; padding: 4px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 500; background: var(--glass); border: 1px solid var(--glass-line); pointer-events: none; white-space: nowrap; }
 
 /* inspector */
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; flex: none; }
+.closeSheet { display: none; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; flex: none; position: relative; }
 .card .cap { margin-bottom: 12px; }
 .part .sysTag { display: inline-flex; align-items: center; gap: 7px; font: 600 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 80%, #000); }
 .part .sysTag i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
@@ -265,7 +266,9 @@ figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap
     border-radius: 18px 18px 0 0;
     box-shadow: 0 -4px 24px rgba(0, 0, 0, .2);
     padding: 8px 14px max(16px, env(safe-area-inset-bottom));
+    transition: transform var(--spring-dur) var(--spring);
   }
+  .inspector.collapsed { transform: translateY(100%); }
   .inspector::before {
     content: '';
     display: block;
@@ -276,6 +279,13 @@ figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap
     margin: 4px auto 8px;
     flex: none;
   }
+  .closeSheet {
+    display: grid; place-items: center;
+    position: absolute; top: 12px; right: 10px; width: 44px; height: 44px;
+    font-size: 24px; color: var(--ink-3); border-radius: 50%;
+    z-index: 2;
+  }
+  .closeSheet:hover { background: rgba(21, 24, 27, .05); color: var(--ink); }
   .chartGrid, .dynoBody, .lab { grid-template-columns: 1fr; }
   .top { gap: 12px; flex-wrap: wrap; } .brand i { display: none; } .search { order: 3; width: 100%; margin: 0; } .tabs { margin-left: auto; }
   .dial { width: 120px; height: 120px; bottom: 150px; } .tach .rpmUnit { display: none; } .deg { display: none; } .presets { margin-left: 0; }
