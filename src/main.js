@@ -22,7 +22,7 @@ const init = parseHash(location.hash);
 const state = {
   tab: 'engine', engine: init.engine || 'i4', selected: init.part || 'Piston', system: 'All', search: '',
   explode: false, cutaway: false, xray: false, isolate: false, labels: false, sim: false, layer: init.layer || 0, tour: null,
-  running: false, rpm: 850, cycle: 0, throttle: 18, load: 25, advance: 12, preset: null,
+  running: false, rpm: 850, cycle: 0, throttle: 18, load: 25, advance: 12, preset: null, sheetOpen: true,
 };
 const audio = createEngineAudio();
 const dyno = { running: false, elapsed: 0, last: 0, points: [] };
@@ -271,9 +271,12 @@ function renderSpecs() {
   $('#specs').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
 }
 
+const setSheet = (open) => { state.sheetOpen = open; $('.inspector')?.classList.toggle('collapsed', !open); };
+
 // ---------------------------------------------------------------------------------------------------- selection
 function select(name, { list = false, silent = false, focus = false } = {}) {
   state.selected = name;
+  setSheet(true);
   const info = PART_INFO[name] || { system: 'Engine', desc: '' };
   const A = ANATOMY[name];
   const color = SYSTEM_COLOR[info.system] || '#6f7b86';
@@ -287,7 +290,8 @@ function select(name, { list = false, silent = false, focus = false } = {}) {
   }
   if (state.isolate) applyState();
   const row = (k, v) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
-  $('#partCard').innerHTML = `<div class="pageTop"><span class="sysTag" style="--c:${color}"><i></i>${esc(info.system)}</span><span class="no">No. ${numberOf.get(name) || '–'}</span></div>
+  $('#partCard').innerHTML = `<button id="closeSheet" class="closeSheet" aria-label="Close">×</button>
+    <div class="pageTop"><span class="sysTag" style="--c:${color}"><i></i>${esc(info.system)}</span><span class="no">No. ${numberOf.get(name) || '–'}</span></div>
     <h2>${esc(name)}</h2><p class="lead">${esc(info.desc)}</p>
     ${modelled ? '' : '<p class="flatNote">Shown for reference — this engine has no modelled part of this kind.</p>'}
     ${A ? `<dl class="anat">${row('Made of', A.made)}${row('What it does', A.does)}${row('How it fails', A.fails)}${row('You’d notice', A.notice)}${row('Service life', A.life)}</dl>
@@ -416,6 +420,7 @@ document.addEventListener('click', (e) => {
   if (t.dataset.engine && $('#engineTab').contains(t)) return loadEngine(t.dataset.engine);
   if (t.dataset.system) { state.system = t.dataset.system; $$('#chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.system === state.system)); applyState(); return renderParts(); }
   if (t.dataset.part) return select(t.dataset.part, { focus: true });
+  if (t.id === 'closeSheet') return setSheet(false);
   if (t.dataset.view) { $$('[data-view]').forEach((b) => b.classList.toggle('on', b === t)); return stage.view(t.dataset.view); }
   if (t.dataset.tool) {
     const k = t.dataset.tool; state[k] = !state[k]; syncToggles();
