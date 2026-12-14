@@ -128,6 +128,11 @@ export function createStage(container, { onPick, onHover } = {}) {
     controls.update();
     renderer.render(scene, camera);
   }
+  /** Returns a PNG data URL of the current frame. */
+  function capture() {
+    render();
+    return renderer.domElement.toDataURL('image/png');
+  }
   /** Screen position (px, in container space) of a world point, or null if behind the camera. */
   function project(v) {
     tmp.copy(v).project(camera);
@@ -142,5 +147,5 @@ export function createStage(container, { onPick, onHover } = {}) {
     }
   }
 
-  return { camera, controls, renderer, get eng() { return eng; }, setEngine, resize, render, project, view, flyTo, goHome, focusPart, dolly, home, setQuality };
+  return { camera, controls, renderer, get eng() { return eng; }, setEngine, resize, render, capture, project, view, flyTo, goHome, focusPart, dolly, home, setQuality };
 }
