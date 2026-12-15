@@ -91,6 +91,7 @@ $('#engineTab').innerHTML = `
             <button id="simBtn" aria-pressed="false" title="Start the engine and show live instruments">Run engine</button>
             <button id="soundBtn" aria-pressed="false" title="Synthesised engine sound">Sound</button>
           </div>
+          <button class="ghost" id="exportBtn" title="Export image of the engine">Export image</button>
           <button class="ghost" id="resetBtn" title="Reset view and engine">Reset</button>
         </div>
       </div>
@@ -443,6 +444,13 @@ document.addEventListener('click', (e) => {
   if (t.id === 'prevPart') return step(-1);
   if (t.id === 'nextPart') return step(1);
   if (t.id === 'play') { state.running = !state.running; return syncControls(); }
+  if (t.id === 'exportBtn') {
+    const a = document.createElement('a');
+    a.href = stage.capture();
+    a.download = `${state.engine}.png`;
+    a.click();
+    return;
+  }
   if (t.id === 'resetBtn') {
     Object.assign(state, { explode: false, cutaway: false, xray: false, isolate: false, layer: 0, system: 'All', search: '', throttle: 18, load: 25, advance: 12 });
     $('#search').value = ''; stage.goHome(); $$('[data-view]').forEach((b) => b.classList.toggle('on', b.dataset.view === 'iso'));
