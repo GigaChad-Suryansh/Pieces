@@ -660,41 +660,6 @@
       ]
     },
     {
-      "id": "U03a",
-      "area": "ui",
-      "title": "Dark theme: colour tokens",
-      "size": "S",
-      "auto": true,
-      "depends": [],
-      "files": [
-        "src/style.css"
-      ],
-      "detail": "In src/style.css add a `@media (prefers-color-scheme: dark)` block redefining the :root colour variables only for the light panels (rail, inspector, page). Do not touch the stage.",
-      "acceptance": [
-        "Change is small and limited to the files listed",
-        "`npm test` passes"
-      ]
-    },
-    {
-      "id": "U03b",
-      "area": "ui",
-      "title": "Dark theme: toggle button",
-      "size": "S",
-      "auto": true,
-      "depends": [
-        "U03a"
-      ],
-      "files": [
-        "src/main.js",
-        "src/style.css"
-      ],
-      "detail": "Add a small Theme button in the header that toggles a data-theme attribute on <html> and remembers it in localStorage (try/catch). Make the dark tokens also apply under :root[data-theme=\"dark\"].",
-      "acceptance": [
-        "Change is small and limited to the files listed",
-        "`npm test` passes"
-      ]
-    },
-    {
       "id": "U06a",
       "area": "ui",
       "title": "Performance mode: decide",
