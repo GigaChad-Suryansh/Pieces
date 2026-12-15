@@ -11,31 +11,9 @@
   --spring-dur: .42s;
 }
 * { box-sizing: border-box; }
-html { color-scheme: light dark; }
+html { color-scheme: light; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--sans); letter-spacing: -.003em; -webkit-font-smoothing: antialiased; }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0b0d0f;
-    --panel: #15181b;
-    --ink: #eceff2;
-    --ink-2: #a3abb4;
-    --ink-3: #6c757d;
-    --line: #282c31;
-    --line-2: #3a4148;
-    --shadow: 0 4px 20px rgba(0, 0, 0, .6);
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #0b0d0f;
-  --panel: #15181b;
-  --ink: #eceff2;
-  --ink-2: #a3abb4;
-  --ink-3: #6c757d;
-  --line: #282c31;
-  --line-2: #3a4148;
-  --shadow: 0 4px 20px rgba(0, 0, 0, .6);
-}
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 button, input { font: inherit; color: inherit; letter-spacing: inherit; }
 button { cursor: pointer; border: 0; background: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -257,7 +235,7 @@ figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap
     left: 0;
     right: 0;
     z-index: 30;
-    max-height: 60vh;
+    max-height: 50vh;
     height: auto;
     overflow-y: auto;
     background: var(--panel);
@@ -368,7 +346,7 @@ figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap
 .stageHead .tools { gap: 4px; flex-wrap: wrap; }
 .stageHead .seg button, .stageHead .tools .ghost { padding: 0 9px; }
 .stageHead .title p.found { max-width: 44ch; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-@media (max-width: 860px) { .camBar { bottom: auto; top: auto; } .layersBar { bottom: 62px; } }
+@media (max-width: 860px) { .camBar { bottom: auto; top: auto; }  }
 
 /* "Building" tiles span the whole picker row so the engine tiles above stay aligned */
 .engineList { align-items: stretch; max-height: 280px; overflow: auto; scrollbar-width: thin; }
@@ -396,3 +374,15 @@ figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap
 
 @media (prefers-reduced-motion: reduce) { .modalContent { animation: none; } }
 @media (prefers-reduced-transparency: reduce) { .modal { background: rgba(20, 22, 25, .95); backdrop-filter: none; } }
+
+/* phone: engine first, part sheet only when asked for, nothing overlapping */
+@media (max-width: 860px) {
+  .pageTop .no { margin-right: 44px; }
+  .engineView { --h: clamp(430px, 62vh, 560px); }
+  .stageHead { inset: 10px 10px auto 12px; }
+  .stageHead h1 { font-size: 30px; }
+  .stageHead .tools { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .stageHead .tools::-webkit-scrollbar { display: none; }
+  .stageHead .tools > * { flex: none; }
+  .layersBar { left: 10px; right: 10px; bottom: 10px; width: auto; }
+}

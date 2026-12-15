@@ -22,7 +22,7 @@ const init = parseHash(location.hash);
 const state = {
   tab: 'engine', engine: init.engine || 'i4', selected: init.part || 'Piston', system: 'All', search: '',
   explode: false, cutaway: false, xray: false, isolate: false, labels: false, sim: false, layer: init.layer || 0, tour: null,
-  running: false, rpm: 850, cycle: 0, throttle: 18, load: 25, advance: 12, preset: null, sheetOpen: true,
+  running: false, rpm: 850, cycle: 0, throttle: 18, load: 25, advance: 12, preset: null, sheetOpen: !matchMedia('(max-width: 860px)').matches,
 };
 const audio = createEngineAudio();
 const dyno = { running: false, elapsed: 0, last: 0, points: [] };
@@ -276,7 +276,7 @@ const setSheet = (open) => { state.sheetOpen = open; $('.inspector')?.classList.
 // ---------------------------------------------------------------------------------------------------- selection
 function select(name, { list = false, silent = false, focus = false } = {}) {
   state.selected = name;
-  setSheet(true);
+  if (!silent) setSheet(true); else setSheet(state.sheetOpen);
   const info = PART_INFO[name] || { system: 'Engine', desc: '' };
   const A = ANATOMY[name];
   const color = SYSTEM_COLOR[info.system] || '#6f7b86';

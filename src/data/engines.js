@@ -68,7 +68,7 @@ export const ENGINES = {
   v6l: {
     id: 'v6l',
     where: "Large SUVs and minivans, providing smooth, effortless torque for heavier vehicles.",
-    short: '3.5L V6',
+    short: 'V6',
     name: '3.5L V6',
     sub: 'Petrol · 60° V · 24 valves',
     blurb: 'A larger-displacement V6 designed for smooth power and strong towing capability in larger vehicles.',
@@ -246,7 +246,7 @@ export const ENGINES = {
   i4m: {
     id: 'i4m',
     where: "Mid-size sedans, crossovers and family cars where strong, effortless torque matters more than top-end speed.",
-    short: '2.5L I4',
+    short: 'I4',
     name: '2.5L Inline-4',
     sub: 'Petrol · DOHC · 16 valves',
     blurb: 'A larger-displacement four-cylinder providing smooth, natural power for mid-size cars.',
