@@ -79,7 +79,7 @@ $('#engineTab').innerHTML = `
       <div class="stageHead">
         <div class="title"><h1 id="engName"></h1><p id="engSub"></p><p id="engFound" class="found"></p></div>
         <div class="tools" role="toolbar" aria-label="View controls">
-          <div class="seg" role="group" aria-label="Camera"><button data-view="iso" class="on">3/4</button><button data-view="front">Front</button><button data-view="side">Side</button><button data-view="top">Top</button></div>
+          <div class="seg" role="group" aria-label="Camera"><button data-view="iso" class="on" aria-label="Isometric view">3/4</button><button data-view="front">Front</button><button data-view="side">Side</button><button data-view="top">Top</button></div>
           <div class="seg" role="group" aria-label="Display">
             <button data-tool="explode" aria-pressed="false">Explode</button>
             <button data-tool="cutaway" aria-pressed="false">Cutaway</button>
@@ -133,9 +133,9 @@ $('#engineTab').innerHTML = `
       <div class="knock"><small>Knock risk</small><span class="meter"><i id="knockBar"></i></span></div>
     </section>
     <section class="card simOnly"><h2 class="cap">Drive</h2>
-      <label class="slide"><span>Throttle</span><output id="oThrottle"></output><input id="throttle" type="range" min="0" max="100"></label>
-      <label class="slide"><span>Load</span><output id="oLoad"></output><input id="load" type="range" min="0" max="100"></label>
-      <label class="slide"><span id="advLabel">Ignition advance</span><output id="oAdv"></output><input id="advance" type="range" min="0" max="35"></label>
+      <label class="slide"><span>Throttle</span><output id="oThrottle"></output><input id="throttle" type="range" min="0" max="100" aria-label="Throttle"></label>
+      <label class="slide"><span>Load</span><output id="oLoad"></output><input id="load" type="range" min="0" max="100" aria-label="Engine load"></label>
+      <label class="slide"><span id="advLabel">Ignition advance</span><output id="oAdv"></output><input id="advance" type="range" min="0" max="35" aria-label="Ignition advance"></label>
     </section>
     <section class="card"><h2 class="cap">This engine</h2><p id="engWhere" class="where"></p><dl id="specs" class="specs"></dl></section>
   </aside>
