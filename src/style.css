@@ -18,6 +18,10 @@ h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 button, input { font: inherit; color: inherit; letter-spacing: inherit; }
 button { cursor: pointer; border: 0; background: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.chips button:focus-visible, .chipRow button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 99px; }
+.pin:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 99px; }
+input[type="range"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 [hidden] { display: none !important; }
 .cap { font: 600 11px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
 .note { font-size: 12.5px; color: var(--ink-2); }
