@@ -44,13 +44,14 @@
     "U09a",
     "U09b",
     "U10a",
-    "U10b"
+    "U10b",
+    "C01a"
   ],
   "blocked": [],
   "consecutive_failures": 0,
-  "last_run": "2026-12-17T09:34:50.142Z",
+  "last_run": "2026-12-18T09:23:22.640Z",
   "last_outcome": "verified",
-  "current_task": "C01a — Glossary data",
+  "current_task": "C01b — Glossary view",
   "last_failure": null,
-  "notes": "U10b built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
+  "notes": "C01a built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
 }
