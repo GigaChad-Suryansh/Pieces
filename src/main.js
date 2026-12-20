@@ -14,6 +14,7 @@ import { drawPressure, drawPV, drawCurves, STROKES, strokeAt } from './ui/charts
 import { createEngineAudio } from './audio.js';
 import { mountLearn } from './views/learn.js';
 import { mountCompare } from './views/compare.js';
+import { mountGlossary } from './views/glossary.js';
 import { parseHash, writeHash } from './ui/hash.js';
 import { pickQuality } from './ui/perf.js';
 
@@ -41,6 +42,7 @@ $('#app').innerHTML = `
     <button role="tab" data-tab="engine" aria-selected="true">Engine</button>
     <button role="tab" data-tab="learn" aria-selected="false">Learn</button>
     <button role="tab" data-tab="compare" aria-selected="false">Compare</button>
+    <button role="tab" data-tab="glossary" aria-selected="false">Glossary</button>
   </nav>
   <label class="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
     <input id="search" type="search" placeholder="Search parts" autocomplete="off" aria-label="Search parts"><kbd>/</kbd></label>
@@ -49,6 +51,7 @@ $('#app').innerHTML = `
   <div id="engineTab" class="tabPane"></div>
   <div id="learnTab" class="tabPane" hidden></div>
   <div id="compareTab" class="tabPane" hidden></div>
+  <div id="glossaryTab" class="tabPane" hidden></div>
 </main>
 <footer class="foot">Pieces · an educational engine playground. Physics is a reduced-order model of real engine geometry; figures are indicative, not calibrated.</footer>
 <div id="helpModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
@@ -510,9 +513,10 @@ document.addEventListener('keydown', (e) => {
 function setTab(t) {
   state.tab = t;
   $$('.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
-  for (const id of ['engine', 'learn', 'compare']) $(`#${id}Tab`).hidden = id !== t;
+  for (const id of ['engine', 'learn', 'compare', 'glossary']) $(`#${id}Tab`).hidden = id !== t;
   if (t === 'learn') learn.show();
   if (t === 'compare') compare.show();
+  if (t === 'glossary') glossary.show();
   if (t === 'engine') { stage.resize(); drawCharts(); drawDyno(); }
   scrollTo({ top: 0 });
 }
@@ -591,6 +595,7 @@ function frame(now) {
 
 const learn = mountLearn($('#learnTab'), { openSystem: (id) => { state.system = id; state.search = ''; $('#search').value = ''; setTab('engine'); renderEngineList(); applyState(); renderParts(); } });
 const compare = mountCompare($('#compareTab'), { ENGINES, pick: (id) => { setTab('engine'); loadEngine(id); } });
+const glossary = mountGlossary($('#glossaryTab'));
 loadEngine(state.engine);
 requestAnimationFrame(frame);
 if (new URLSearchParams(location.search).has('debug')) {
