@@ -47,13 +47,14 @@
     "U10b",
     "C01a",
     "C01b",
-    "C01c"
+    "C01c",
+    "C02a"
   ],
   "blocked": [],
   "consecutive_failures": 0,
-  "last_run": "2026-12-20T09:16:23.065Z",
+  "last_run": "2026-12-21T10:21:30.536Z",
   "last_outcome": "verified",
-  "current_task": "C02a — Quiz questions",
+  "current_task": "C02b — Quiz uses the new questions",
   "last_failure": null,
-  "notes": "C01c built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
+  "notes": "C02a built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
 }
