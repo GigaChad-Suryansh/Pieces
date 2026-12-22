@@ -581,3 +581,14 @@ Each entry records one GitHub Actions run. Persistent state lives in progress.js
 
 ---
 
+## Day 57 — 2026-12-22
+
+- **Run:** [#64](https://github.com/GigaChad-Suryansh/Pieces/actions/runs/51028209200) (schedule)
+- **Item:** C02b Quiz uses the new questions
+- **Gemini:** success (gemini-3-flash-preview)
+- **Independent verification (roadmap + tests + build):** passed
+- **Repair attempt:** skipped
+- **Summary:** I have completed the roadmap item **C02b — Quiz uses the new questions**.  ### Summary of Changes  #### `src/quiz.js` - Replaced the hardcoded `QUESTIONS` array with an import of the `QUIZ` data from `src/data/quiz.js`. - Refactored the `setupQuiz` function and its internal helpers (`renderQuestion`, `finish`, and the click event listener) to use the new data structure:     - `item.question` → `item.q`     - `item.answers` → `item.options`     - `item.correct` → `item.answer`     - `item.explanation` → `item.why` - Ensured that all references to the quiz length and indexing now point to the imported `QUIZ` array.  ### Verification Results - **Tests:** `npm test` passed with 132 tests across 9 files. - **Build:** `npm run build` completed successfully. - **Visuals:** The quiz now features 2
+
+---
+
