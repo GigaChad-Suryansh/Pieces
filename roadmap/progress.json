@@ -49,13 +49,14 @@
     "C01b",
     "C01c",
     "C02a",
-    "C02b"
+    "C02b",
+    "C03a"
   ],
   "blocked": [],
   "consecutive_failures": 0,
-  "last_run": "2026-12-22T09:59:59.615Z",
+  "last_run": "2026-12-23T09:48:07.879Z",
   "last_outcome": "verified",
-  "current_task": "C03a — Symptom data",
+  "current_task": "C03b — Symptom finder view",
   "last_failure": null,
-  "notes": "C02b built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
+  "notes": "C03a built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
 }
