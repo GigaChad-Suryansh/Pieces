@@ -85,6 +85,19 @@ export const TOURS = {
       S('Catalytic converter', 'The honeycomb turns the worst pollutants into carbon dioxide, water and nitrogen before the gas leaves the car.'),
     ],
   },
+  spark: {
+    label: 'Spark and start-up', color: '#d5588a',
+    intro: 'Follow the electrical path from the first turn of the key to a running engine.',
+    steps: [
+      S('Starter motor', 'This powerful electric motor draws from the battery to spin the engine up to its starting speed.'),
+      S('Flywheel / flexplate', 'The starter’s gear meshes with this large ring gear, turning the heavy crankshaft to begin the cycle.'),
+      S('Crankshaft position sensor', 'The engine computer watches this sensor to know exactly when to fire the sparks or injectors.'),
+      S('Ignition coil', 'This coil boosts battery voltage to tens of thousands of volts, enough to jump an air gap.', 'petrol'),
+      S('Spark plug', 'The spark jumps between the plug electrodes, lighting the compressed petrol and air mixture.', 'petrol'),
+      S('Glow plug', 'Diesel engines don’t use sparks; these heaters warm the cold air so it can ignite under pressure.', 'diesel'),
+      S('Alternator', 'Once the engine is running on its own, the alternator generates power to recharge the battery.'),
+    ],
+  },
 };
 
 /** Tour steps that make sense for an engine's fuel. */
