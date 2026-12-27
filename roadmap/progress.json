@@ -52,13 +52,14 @@
     "C02b",
     "C03a",
     "C03b",
-    "C04"
+    "C04",
+    "C05"
   ],
   "blocked": [],
   "consecutive_failures": 0,
-  "last_run": "2026-12-26T09:43:14.530Z",
+  "last_run": "2026-12-27T10:08:16.337Z",
   "last_outcome": "verified",
-  "current_task": "C05 — Per-engine note",
+  "current_task": "C06 — Learn tab: how to read the atlas",
   "last_failure": null,
-  "notes": "C04 built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
+  "notes": "C05 built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
 }

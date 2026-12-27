@@ -9,6 +9,7 @@ export const ENGINES = {
   i4: {
     id: 'i4',
     where: "Family hatchbacks, sedans and compact crossovers — the most common engine layout on the road.",
+    note: "First popularized in mass-production cars over a century ago, it remains the standard four-cylinder design worldwide.",
     short: 'I4',
     name: '2.0L Inline-4',
     sub: 'Petrol · DOHC · 16 valves',
@@ -38,6 +39,7 @@ export const ENGINES = {
   v6: {
     id: 'v6',
     where: "Large sedans, SUVs and performance cars that want smooth power without a long engine.",
+    note: "Its 60-degree V-angle allows it to fit neatly into engine bays originally designed for inline-four engines.",
     short: 'V6',
     name: '3.0L V6',
     sub: 'Petrol · 60° V · 24 valves',
@@ -68,6 +70,7 @@ export const ENGINES = {
   v6l: {
     id: 'v6l',
     where: "Large SUVs and minivans, providing smooth, effortless torque for heavier vehicles.",
+    note: "The extra displacement helps haul heavy loads up steep inclines without feeling strained.",
     short: 'V6',
     name: '3.5L V6',
     sub: 'Petrol · 60° V · 24 valves',
@@ -98,6 +101,7 @@ export const ENGINES = {
   diesel: {
     id: 'diesel',
     where: "SUVs, pickups and vans, where low-rev pull and fuel economy matter most.",
+    note: "By compressing air so intensely that diesel fuel auto-ignites, it operates without any spark plugs.",
     short: 'TDI',
     name: '2.2L Turbo Diesel',
     sub: 'Diesel · common rail · turbo',
@@ -128,6 +132,7 @@ export const ENGINES = {
   d4s: {
     id: 'd4s',
     where: "Small SUVs and hatchbacks, where high fuel economy and low-end torque are prioritized.",
+    note: "High-pressure common-rail injection squeezes exceptional highway mileage out of every drop of fuel.",
     short: 'D4',
     name: '1.5L Turbo-Diesel Four',
     sub: 'Diesel · common rail · turbo',
@@ -158,6 +163,7 @@ export const ENGINES = {
   d4m: {
     id: 'd4m',
     where: "Mid-size SUVs and pickups, where strong low-rev pulling power and fuel economy matter most.",
+    note: "Delivers robust torque down low to get heavy vehicles moving smoothly from a standstill.",
     short: 'D4',
     name: '2.0L Turbo-Diesel Four',
     sub: 'Diesel · common rail · turbo',
@@ -188,6 +194,7 @@ export const ENGINES = {
   i3: {
     id: 'i3',
     where: "City cars and small hatchbacks, where size, weight and fuel use come first.",
+    note: "Its distinctive thrumby exhaust note has become the signature sound of modern compact city cars.",
     short: 'I3',
     name: '1.2L Three-cylinder',
     sub: 'Petrol · DOHC · 12 valves',
@@ -217,6 +224,7 @@ export const ENGINES = {
   i4s: {
     id: 'i4s',
     where: "Compact sedans, hatchbacks and small crossovers, balancing fuel efficiency with daily utility.",
+    note: "Engineered specifically to provide reliable, efficient commuting for daily urban driving.",
     short: 'I4',
     name: '1.5L Inline-4',
     sub: 'Petrol · DOHC · 16 valves',
@@ -246,6 +254,7 @@ export const ENGINES = {
   i4m: {
     id: 'i4m',
     where: "Mid-size sedans, crossovers and family cars where strong, effortless torque matters more than top-end speed.",
+    note: "Larger displacement provides instant throttle response and effortless cruising power.",
     short: 'I4',
     name: '2.5L Inline-4',
     sub: 'Petrol · DOHC · 16 valves',
@@ -275,6 +284,7 @@ export const ENGINES = {
   i6: {
     id: 'i6',
     where: "Premium sedans and executive cars, where the smooth power and perfect balance of an inline-six are legendary.",
+    note: "Naturally balanced by design, inline-six engines run so smoothly they require no balance shafts.",
     short: 'I6',
     name: '3.0L Inline-Six',
     sub: 'Petrol · DOHC · 24 valves',
