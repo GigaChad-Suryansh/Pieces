@@ -184,12 +184,12 @@ function loadEngine(id) {
   stage.setEngine(s);
   const names = new Set(partsFor(s).map((p) => p.name));
   if (!names.has(state.selected)) state.selected = 'Piston';
-  $('#engName').textContent = s.name; $('#engSub').textContent = s.sub; $('#engFound').innerHTML = '<b>Found in</b> ' + s.where.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  $('#engName').textContent = s.name; $('#engSub').textContent = s.sub; $('#engFound').innerHTML = '<b>Found in</b> ' + s.where.replace(/&/g, '&amp;').replace(/</g, '&lt;') + (s.note ? '<br><small>' + s.note.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</small>' : '');
   $('#dial').innerHTML = tachMarkup(s.redline);
   $('#advLabel').textContent = s.fuel === 'diesel' ? 'Injection advance' : 'Ignition advance';
   if (state.tour) tourEnd();
   renderEngineList(); renderSpecs(); renderParts(); buildPins(); syncControls(); syncToggles(); renderTourChips(); setLayer(state.layer, { silent: true });
-  $('#engWhere').textContent = s.where;
+  $('#engWhere').textContent = s.where + (s.note ? ' ' + s.note : '');
   applyState(); select(state.selected, { silent: true });
   $('#dynoStart').textContent = 'Run pull'; drawDyno();
   updateHash();
