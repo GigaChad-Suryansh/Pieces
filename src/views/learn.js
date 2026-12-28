@@ -17,6 +17,12 @@ export function mountLearn(root, { openSystem }) {
   <section class="page learn">
     <header class="pageHead"><h2 class="cap">Learn</h2><h1>One cycle.<br>Two turns of the crank.</h1>
       <p>Drag the slider and watch a single cylinder breathe, squeeze, burn and exhale. The loop on the right is the same pressure and volume you can watch live in the Engine tab once you press Run engine.</p></header>
+
+    <article class="card" style="margin-bottom: 32px; max-width: 760px;">
+      <h2 class="cap">How to read this atlas</h2>
+      <p style="font-size: 14px; color: var(--ink-2); line-height: 1.5;">This is a map of a typical passenger car engine. Parts are grouped into systems and color-coded—like <span class="k" style="--c: ${SYSTEMS.find((s) => s.id === 'Motion').color}"></span> for motion or <span class="k" style="--c: ${SYSTEMS.find((s) => s.id === 'Air & fuel').color}"></span> for air and fuel. Click any part to see its <b>Anatomy</b>: what it does, why it's there, and how it eventually wears out.</p>
+    </article>
+
     <div class="lab">
       <div class="labFig"><svg id="lSvg" viewBox="0 0 240 290" role="img" aria-label="Single cylinder schematic"></svg>
         <label class="scrub"><span>Crank angle</span><output id="lDeg"></output><input id="lAngle" type="range" min="0" max="719" value="20"></label></div>
