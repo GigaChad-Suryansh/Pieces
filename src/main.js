@@ -13,7 +13,6 @@ import { tachMarkup, tachUpdate } from './ui/tach.js';
 import { drawPressure, drawPV, drawCurves, STROKES, strokeAt } from './ui/charts.js';
 import { createEngineAudio } from './audio.js';
 import { mountLearn } from './views/learn.js';
-import { mountCompare } from './views/compare.js';
 import { mountGlossary } from './views/glossary.js';
 import { parseHash, writeHash } from './ui/hash.js';
 import { pickQuality } from './ui/perf.js';
@@ -510,12 +509,19 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ' ' && !typing && state.sim && state.tab === 'engine' && !/button|a/i.test(document.activeElement?.tagName)) { e.preventDefault(); state.running = !state.running; syncControls(); }
 });
 
-function setTab(t) {
+let compare;
+async function setTab(t) {
   state.tab = t;
   $$('.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
   for (const id of ['engine', 'learn', 'compare', 'glossary']) $(`#${id}Tab`).hidden = id !== t;
   if (t === 'learn') learn.show();
-  if (t === 'compare') compare.show();
+  if (t === 'compare') {
+    if (!compare) {
+      const { mountCompare } = await import('./views/compare.js');
+      compare = mountCompare($('#compareTab'), { ENGINES, pick: (id) => { setTab('engine'); loadEngine(id); } });
+    }
+    compare.show();
+  }
   if (t === 'glossary') glossary.show();
   if (t === 'engine') { stage.resize(); drawCharts(); drawDyno(); }
   scrollTo({ top: 0 });
@@ -594,7 +600,6 @@ function frame(now) {
 }
 
 const learn = mountLearn($('#learnTab'), { openSystem: (id) => { state.system = id; state.search = ''; $('#search').value = ''; setTab('engine'); renderEngineList(); applyState(); renderParts(); } });
-const compare = mountCompare($('#compareTab'), { ENGINES, pick: (id) => { setTab('engine'); loadEngine(id); } });
 const glossary = mountGlossary($('#glossaryTab'));
 loadEngine(state.engine);
 requestAnimationFrame(frame);
