@@ -55,13 +55,14 @@
     "C04",
     "C05",
     "C06",
-    "Q01"
+    "Q01",
+    "Q02"
   ],
   "blocked": [],
   "consecutive_failures": 0,
-  "last_run": "2026-12-29T10:43:44.711Z",
+  "last_run": "2026-12-30T10:37:40.515Z",
   "last_outcome": "verified",
-  "current_task": "Q02 — Unit tests for UI logic",
+  "current_task": "none eligible",
   "last_failure": null,
-  "notes": "Q01 built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
+  "notes": "Q02 built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
 }
