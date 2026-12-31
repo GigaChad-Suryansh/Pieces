@@ -60,9 +60,9 @@
   ],
   "blocked": [],
   "consecutive_failures": 0,
-  "last_run": "2026-12-30T10:37:40.515Z",
-  "last_outcome": "verified",
+  "last_run": "2026-12-31T10:29:07.011Z",
+  "last_outcome": "nothing_to_do",
   "current_task": "none eligible",
   "last_failure": null,
-  "notes": "Q02 built and verified by the workflow (tests and build). Visual changes still need a human look in the pull request."
+  "notes": "No eligible roadmap item; the remaining items need a person."
 }
